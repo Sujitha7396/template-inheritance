@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        .bg-danger{
+            background:linear-gradient(45deg,red,black);
+        }
+        .a{
+            text-align: center;
+        }
+    </style>
+    <title>Swiggy</title>
+
+</head>
+<body>
+    {% block body_block %}
+    <nav class="nav navbar-brand py-4 bg-danger text-white">Swiggy</nav>
+     <section>  
+        <h1>Items</h1>
+        <p> Libero magni in tempora commodi voluptatibus.
+        laudantium laboriosam esse voluptate aliquid, suscipit veniam repudiandae quidem earum asperiores quasi ratione atque provident corrupti quas aspernatur molestiae, quos officia doloribus veritatis? Pariatur, eligendi!
+        Dolorem amet cupiditate iusto ea quaerat corporis consectetur fugiat in nobis quam voluptatibus quis perspiciatis optio, illo ex, tenetur eveniet blanditiis, distinctio ut? Sapiente libero eligendi est, enim amet molestiae.</p>
+        </section> 
+        <div class="row" id="displayEle">
+            
+        </div>
+        <div class="a"><button onclick="total()" class="m-5 w-25">Total </button><h1 id="spanTag"></h1></div>
+        <script>
+            item1={id:101,img_url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwaF6-1Auf1DuOXo9FhalxTrx1j-BnkoOu4A&s",name:"Chicken Biryani",price:300,qty:1}
+            item2={id:102,img_url:"https://www.allrecipes.com/thmb/ygY1JXP8_IkDSjPPW5VH2dTiMMU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/50347-indian-tandoori-chicken-DDMFS-4x3-3035-205e98c80b2f4275b5bd010c396d9149.jpg",name:"Chicken thandoori",price:300,qty:1}
+            item3={id:103,img_url:"https://www.savoryandsweetfood.com/wp-content/uploads/2013/10/20131020-164849.jpg",name:"fish fry",price:300,qty:1}
+            item4={id:104,img_url:"https://vismaifood.com/storage/app/uploads/public/980/eb9/ed6/thumb__1200_0_0_0_auto.jpg",name:"mutton biryani",price:300,qty:1}
+            let item=[item1,item2,item3,item4]
+            let displayData=document.getElementById('displayEle')
+            let spanTag=document.getElementById('spanTag')
+            
+            display();
+            function display()
+            {
+                let res=``;
+            item.map((item)=>
+            {
+                res+=`
+                <div class="col-3">
+                <div class="card ">
+                    <div class="card-header ">
+                        <img class="img-fluid" src="${item.img_url}" alt=""></div>
+                    <div class="card-body text-center">
+                        <h2>
+                        ${item.name}</h2>
+                        <h5>₹ ${item.price}/-</h5>
+                        <span ><i onclick="decqty(${item.id})" class="bi bi-dash-circle-fill"></i>${item.qty}<i onclick="incqty(${item.id})" class="bi bi-plus-circle-fill"></i></span>
+                    </div>
+                </div>
+            </div>
+            `
+            })
+            displayData.innerHTML=res
+            }
+            function incqty(id){
+                item.forEach((item)=>
+            {
+                if(item.id==id){
+                 item.qty+=1
+            }
+            })
+            display()
+            }
+            function decqty(id){
+                item.forEach((item)=>
+            {
+                if(item.id==id)
+                {
+                    if(item.qty>1)
+                    item.qty-=1
+                }
+                
+                
+            })
+            display()
+            }
+            function total(){
+             let TotalPrice=0;
+             item.forEach((item)=>
+            {
+                TotalPrice+=item.qty*item.price;
+            });
+             spanTag.innerHTML=TotalPrice;
+            }
+    </script>
+    {% endblock %}
+    </body>
+            
+
+</html>

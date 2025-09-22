@@ -1,0 +1,82 @@
+{% extends 'dummy.html'%}
+{% block title %}
+<title>Instamart</title>
+{% endblock%}
+
+{% block body_block %}
+    <nav class="nav navbar-brand py-4 bg-danger text-white">Instamart</nav>
+     <section>  
+        <h1>Items</h1>
+        <p> Libero magni in tempora commodi voluptatibus.
+        laudantium laboriosam esse voluptate aliquid, suscipit veniam repudiandae quidem earum asperiores quasi ratione atque provident corrupti quas aspernatur molestiae, quos officia doloribus veritatis? Pariatur, eligendi!
+        Dolorem amet cupiditate iusto ea quaerat corporis consectetur fugiat in nobis quam voluptatibus quis perspiciatis optio, illo ex, tenetur eveniet blanditiis, distinctio ut? Sapiente libero eligendi est, enim amet molestiae.</p>
+        </section> 
+        <div class="row" id="displayEle">
+            
+        </div>
+        <div class="a"><button onclick="total()" class="m-5 w-25">Total </button><h1 id="spanTag"></h1></div>
+        <script>
+            item1={id:101,img_url:"https://s7ap1.scene7.com/is/image/itcportalprod/Homepage_HeroBanner_FC_Desktop_1366x640?fmt=webp-alpha",name:"Bingo",price:30,qty:1}
+            item2={id:102,img_url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWRvP1kwhIAtTau8LbhjTKFEYsG2Ut6B51Rw&s",name:"FaceWash",price:500,qty:1}
+            item3={id:103,img_url:"https://t4.ftcdn.net/jpg/00/65/70/65/360_F_65706597_uNm2SwlPIuNUDuMwo6stBd81e25Y8K8s.jpg",name:"Fruites",price:249,qty:1}
+            item4={id:104,img_url:"https://cdn.pixabay.com/photo/2016/02/29/00/19/cake-1227842_1280.jpg",name:"Cakes",price:399,qty:1}
+            let item=[item1,item2,item3,item4]
+            let displayData=document.getElementById('displayEle')
+            let spanTag=document.getElementById('spanTag')
+            
+            display();
+            function display()
+            {
+                let res=``;
+            item.map((item)=>
+            {
+                res+=`
+                <div class="col-3">
+                <div class="card ">
+                    <div class="card-header ">
+                        <img class="img-fluid" src="${item.img_url}" alt=""></div>
+                    <div class="card-body text-center">
+                        <h2>
+                        ${item.name}</h2>
+                        <h5>₹ ${item.price}/-</h5>
+                        <span ><i onclick="decqty(${item.id})" class="bi bi-dash-circle-fill"></i>${item.qty}<i onclick="incqty(${item.id})" class="bi bi-plus-circle-fill"></i></span>
+                    </div>
+                </div>
+            </div>
+            `
+            })
+            displayData.innerHTML=res
+            }
+            function incqty(id){
+                item.forEach((item)=>
+            {
+                if(item.id==id){
+                 item.qty+=1
+            }
+            })
+            display()
+            }
+            function decqty(id){
+                item.forEach((item)=>
+            {
+                if(item.id==id)
+                {
+                    if(item.qty>1)
+                    item.qty-=1
+                }
+                
+                
+            })
+            display()
+            }
+            function total(){
+             let TotalPrice=0;
+             item.forEach((item)=>
+            {
+                TotalPrice+=item.qty*item.price;
+            });
+             spanTag.innerHTML=TotalPrice;
+            }
+    </script>
+    {% endblock %}
+    </body>
